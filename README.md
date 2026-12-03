@@ -119,5 +119,5 @@ When I report an issue, I aim to leave maintainers with:
 </picture>
 
 <p align="center">
-  <sub><code>SERGIGTAR OS // PUBLIC NODE // LAST REFRESH: DECEMBER 2, 2026</code></sub>
+  <sub><code>SERGIGTAR OS // PUBLIC NODE // LAST REFRESH: DECEMBER 3, 2026</code></sub>
 </p>
