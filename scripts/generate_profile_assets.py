@@ -7,7 +7,6 @@ import base64
 import io
 import json
 import math
-import re
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -23,7 +22,6 @@ MONO_BOLD = Path("C:/Windows/Fonts/consolab.ttf")
 
 NOW = datetime.now()
 MONTH_TAG = f"{NOW.strftime('%b').upper()}.{NOW.year}"
-REFRESH_TAG = f"{NOW.strftime('%B').upper()} {NOW.day}, {NOW.year}"
 
 
 @dataclass(frozen=True)
@@ -372,12 +370,6 @@ def main() -> None:
 
     for name, contents in generated.items():
         (ASSETS / name).write_text(contents, encoding="utf-8", newline="\n")
-
-    readme = ROOT / "README.md"
-    text = readme.read_text(encoding="utf-8")
-    updated = re.sub(r"LAST REFRESH: [A-Z]+(?: \d{1,2},)? \d{4}", f"LAST REFRESH: {REFRESH_TAG}", text)
-    if updated != text:
-        readme.write_text(updated, encoding="utf-8", newline="\n")
 
     metrics = {
         "palette_contrast": {

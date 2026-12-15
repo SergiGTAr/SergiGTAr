@@ -14,6 +14,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from email.utils import parsedate_to_datetime
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +39,12 @@ def fetch(url: str) -> bytes:
     with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
         if response.status != 200:
             raise ValueError(f"HTTP {response.status}")
-        return response.read(LIMIT)
+        if response.geturl() != FEED:
+            raise ValueError("unexpected feed URL")
+        data = response.read(LIMIT + 1)
+        if len(data) > LIMIT:
+            raise ValueError("feed exceeds the size limit")
+        return data
 
 
 def notes(xml: bytes) -> list[tuple[datetime, str, str]]:
@@ -47,13 +53,20 @@ def notes(xml: bytes) -> list[tuple[datetime, str, str]]:
     if channel is None:
         raise ValueError("the answer is not an RSS feed")
     entries: list[tuple[datetime, str, str]] = []
+    seen: set[str] = set()
     for item in channel.findall("item"):
-        title = (item.findtext("title") or "").strip()
+        title = " ".join((item.findtext("title") or "").split())
         link = (item.findtext("link") or "").strip()
         published = (item.findtext("pubDate") or "").strip()
-        if not title or not link.startswith(f"{ORIGIN}/en/articles/") or not published:
+        if not title or len(title) > 250 or not published or link in seen:
             continue
-        entries.append((parsedate_to_datetime(published), title, link))
+        if not re.fullmatch(re.escape(ORIGIN) + r"/en/articles/[a-z0-9]+(?:-[a-z0-9]+)*/", link):
+            continue
+        date = parsedate_to_datetime(published)
+        if date.tzinfo is None:
+            raise ValueError("missing time zone")
+        entries.append((date, title, link))
+        seen.add(link)
     if len(entries) < COUNT:
         raise ValueError("the feed lists fewer notes than the section shows")
     entries.sort(key=lambda entry: entry[0], reverse=True)
@@ -63,7 +76,7 @@ def notes(xml: bytes) -> list[tuple[datetime, str, str]]:
 def render(entries: list[tuple[datetime, str, str]]) -> str:
     lines = [START]
     for published, title, link in entries:
-        safe = title.replace("[", "\\[").replace("]", "\\]")
+        safe = re.sub(r"([\\\[\]*_~`])", r"\\\1", escape(title, quote=False))
         lines.append(f"- [{safe}]({link}) · `{published.date().isoformat()}`")
     lines.append(END)
     return "\n".join(lines)

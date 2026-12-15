@@ -1,5 +1,5 @@
 <!--
-  SERGIGTAR OS // public profile terminal // August 2026
+  SERGIGTAR OS // public profile terminal
   Responsive static local assets only. No email, phone, location, trackers or view counters.
 -->
 
@@ -50,13 +50,16 @@
 
 ### `> engineering_log`
 
-I build business software, Android applications and integrations between systems.
-My day-to-day work spans C#/.NET, APIs and ERP/CRM platforms. Computer Engineering
-graduate from UOC; currently studying the Master's in Cybersecurity and Privacy.
+At Bandalux, I write C# code that takes an order from the product configurator
+through to the workshop and the courier. I also build Android apps and
+research how they handle personal data and access permissions.
+
+I have a degree in Computer Engineering from the Universitat Oberta de Catalunya (UOC).
+I’m now studying for a master’s in Cybersecurity and Privacy.
 
 | Period | Work |
 |:--|:--|
-| `Feb 2023 — present` | **Bandalux** · eBA product configurator, Android application and B2B portal; Dynamics 365, SharePoint and API integrations. |
+| `Feb 2023 — present` | **Bandalux** · eBA product configurator, Android app and B2B portal. Integrations with Dynamics 365, SharePoint and external APIs. |
 | `Jan 2021 — Feb 2023` | **Seidor** · SAP Business One add-ons in C#, ERP integrations, deployment and production support. |
 
 ### `> projects`
@@ -82,16 +85,21 @@ I reported vulnerabilities in the Android application and API to **INCIBE-CERT**
 
 ### `> open_source`
 
-| Merged | Contribution |
-|:--|:--|
-| `2026-12-15` | **T3 Code** · [pull request #56471](https://github.com/pingdotgg/t3code/pull/56471) — an index instead of a repeated search when rewinding long conversations. |
+**[T3 Code · #56471](https://github.com/pingdotgg/t3code/pull/56471)** · Merged on 15 December 2026
+
+I went looking for the Fork button and ended up tracing how “Edit from here”
+rewinds a conversation. I replaced a repeated search with a lookup by ID.
+In a local test with 8,000 discarded runs, the median server time fell from
+3.71 to 3.25 seconds. Short conversations showed no consistent gain.
+
+[Read the measurements](https://sergigtar.dev/en/articles/t3-code-edit-from-here/) · [Español](https://sergigtar.dev/articulos/t3-code-edit-from-here/) · [Català](https://sergigtar.dev/ca/articles/t3-code-edit-from-here/) · [View the code](https://github.com/pingdotgg/t3code/commit/493708a5f3e365c55dadfb4eeeab3815edb557db)
 
 ### `> field_notes`
 
 <!-- notes:start -->
+- [From looking for the Fork button to improving “Edit from here”](https://sergigtar.dev/en/articles/t3-code-edit-from-here/) · `2026-12-15`
 - [I just wanted to change my picture](https://sergigtar.dev/en/articles/one-photo-not-my-gallery/) · `2026-12-14`
 - [When does a squat count?](https://sergigtar.dev/en/articles/when-does-a-squat-count/) · `2026-12-14`
-- [I patched the server. What about my API?](https://sergigtar.dev/en/articles/which-dotnet-runs-my-api/) · `2026-12-14`
 <!-- notes:end -->
 
 Latest notes from [sergigtar.dev](https://sergigtar.dev/en/articles/) · [RSS](https://sergigtar.dev/en/rss.xml)
@@ -107,7 +115,7 @@ Latest notes from [sergigtar.dev](https://sergigtar.dev/en/articles/) · [RSS](h
 
 ### `> report_protocol`
 
-When I report an issue, I aim to leave maintainers with:
+I try to include five things in a report to maintainers.
 
 1. A minimal, deterministic reproduction.
 2. Exact observed and expected behaviour.
@@ -121,7 +129,7 @@ When I report an issue, I aim to leave maintainers with:
 |:--|:--|
 | `ASSUME LESS` | Make trust boundaries explicit and keep privileges narrow. |
 | `EVIDENCE > VIBES` | Reproduce, measure and document before drawing conclusions. |
-| `SECURE BY DEFAULT` | Treat security as a design constraint, not a final checklist. |
+| `SECURE BY DEFAULT` | Consider security when making design decisions. |
 | `LEAVE A TRAIL` | Make fixes and workarounds safe for the next person to follow. |
 
 </details>
@@ -133,7 +141,3 @@ When I report an issue, I aim to leave maintainers with:
   <source media="(prefers-color-scheme: light)" srcset="./assets/footer-status-light.svg">
   <img src="./assets/footer-status-dark.svg" width="100%" alt="Software and Android development, API integrations and application security research">
 </picture>
-
-<p align="center">
-  <sub><code>SERGIGTAR OS // PUBLIC NODE // LAST REFRESH: DECEMBER 15, 2026</code></sub>
-</p>
