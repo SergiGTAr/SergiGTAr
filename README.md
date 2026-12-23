@@ -97,9 +97,9 @@ In a local test with 8,000 discarded runs, the median server time fell from
 ### `> field_notes`
 
 <!-- notes:start -->
+- [Test a scene with reduced motion](https://sergigtar.dev/en/articles/test-scene-reduced-motion/) · `2026-12-22`
 - [From looking for the Fork button to improving “Edit from here”](https://sergigtar.dev/en/articles/t3-code-edit-from-here/) · `2026-12-15`
 - [I just wanted to change my picture](https://sergigtar.dev/en/articles/one-photo-not-my-gallery/) · `2026-12-14`
-- [When does a squat count?](https://sergigtar.dev/en/articles/when-does-a-squat-count/) · `2026-12-14`
 <!-- notes:end -->
 
 Latest notes from [sergigtar.dev](https://sergigtar.dev/en/articles/) · [RSS](https://sergigtar.dev/en/rss.xml)
